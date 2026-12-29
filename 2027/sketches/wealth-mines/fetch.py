@@ -5,9 +5,9 @@ import pandas as pd
 import requests
 OUT = Path(__file__).resolve().parent / "data"; OUT.mkdir(exist_ok=True)
 def grab(url, **k):
-    for i in range(4):
+    for i in range(2):
         try:
-            r = requests.get(url, timeout=300, headers={"User-Agent": "Mozilla/5.0 30DayChartChallenge (github.com/bdgroves)"}, **k)
+            r = requests.get(url, timeout=(20, 90), headers={"User-Agent": "Mozilla/5.0 30DayChartChallenge (github.com/bdgroves)"}, **k)
             print(r.status_code, len(r.content), r.url[:140])
             if r.ok and len(r.content) > 5000: return r.content
         except requests.RequestException as e: print(type(e).__name__, url[:100])
