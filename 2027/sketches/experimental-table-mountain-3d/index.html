@@ -24,7 +24,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:#e9b04c;cursor:po
 button{font:inherit;font-size:14px;min-height:44px;padding:0 15px;border-radius:22px;border:1px solid #7a7268;background:#14171cb0;color:#fdfaf4;cursor:pointer}
 button:hover{border-color:#ffd277}button[aria-pressed=true],#play{background:#e9b04c;border-color:#e9b04c;color:#1c1a16}
 :focus-visible{outline:3px solid #fff;outline-offset:2px}
-.cr{position:absolute;right:12px;bottom:3px;z-index:1;font-size:10px;line-height:1.2;opacity:.62;pointer-events:none}
+.own{position:absolute;right:12px;bottom:3px;z-index:1;font-size:10px;line-height:1.2;opacity:.62;pointer-events:none}
 #msg{position:absolute;inset:45% 0 auto;text-align:center;color:#d6d0c4}
 footer{background:#ede8dc;color:#1c1a16;padding:34px 24px 40px}
 footer div{max-width:1000px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px}
@@ -36,7 +36,7 @@ h2{font:900 23px/1.15 "Playfair Display",Georgia,serif;margin:0 0 8px}footer p{m
 <p id="msg">Raising the hills…</p>
 <header><h1>The river that turned to stone</h1><p>Table Mountain, Tuolumne County. Drag to spin, pinch or scroll to zoom, and move the slider through 10 million years.</p></header>
 <div id="tags" aria-hidden="true"></div>
-<span class="cr" aria-hidden="true">© Brooks Groves</span>
+<span class="own" aria-hidden="true">© Brooks Groves</span>
 <div id="panel"><p id="say" aria-live="polite"></p>
 <input id="time" type="range" min="0" max="1000" value="1000" aria-label="Time, from the ancient river to today">
 <div class="row"><button id="play">Play the story</button><button data-t="0">River</button><button data-t="330">Lava</button><button data-t="1000">Today</button><button id="fly">Fly the old river</button></div></div>
@@ -44,7 +44,7 @@ h2{font:900 23px/1.15 "Playfair Display",Georgia,serif;margin:0 0 8px}footer p{m
 <footer><div>
 <section><h2>A mountain in the shape of a river</h2><p>About 10.4 million years ago, lava from up near Sonora Pass poured down an ancestor of the Stanislaus River and hardened in its channel. It ran some 80 miles.</p><p>The lava was tougher than the land on either side. Rain and rivers carried the softer hills away and left the channel standing. Geologists call it inverted topography.</p></section>
 <section><h2>What's real, what's imagined</h2><p>Today's land is real elevation data, with heights stretched 2.5 times. The gold ridge was picked out of that terrain, not from a geologic map.</p><p>The river valley and the lava flow are an illustration. Nobody knows exactly what those hills looked like.</p></section>
-<section><h2>Sources</h2><p>Elevation: AWS Terrain Tiles (USGS 3DEP). Geology: <a href="https://busby.faculty.geol.ucsb.edu/library/pdf/2009%20Gorny%20Busby%20Pluhar%20Hagan%20Putirka.pdf">Gorny and others, 2009</a>.</p><p><!--FOOT-->Brooks Groves, a sketch for #30DayChartChallenge 2027.<!--/FOOT--></p></section>
+<section><h2>Sources</h2><p>Elevation: AWS Terrain Tiles (USGS 3DEP). Geology: <a href="https://busby.faculty.geol.ucsb.edu/library/pdf/2009%20Gorny%20Busby%20Pluhar%20Hagan%20Putirka.pdf">Gorny and others, 2009</a>.</p><p>Brooks Groves, a sketch for #30DayChartChallenge 2027.</p></section>
 </div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
