@@ -4,6 +4,30 @@ A sketch, not a plan. The idea is one month and one county: Brooks's home county
 rarely gets. The official prompts come out in March. When they do, we match these ideas to the prompts.
 Nothing here is final, and any fact used on a chart gets checked against its source first.
 
+## The wow list: "I didn't know that"
+
+Facts that make people stop scrolling, each with a chart in it. Checked against the pages listed on Dec 29, 2026;
+where sources disagree, it says so. Recheck against the primary source when a chart is made.
+
+| The surprise | The chart | Source |
+|---|---|---|
+| **The county shrank for a century.** 16,229 people in 1860, 6,082 in 1890, and it didn't pass its Gold Rush peak again until the 1960s. 55,620 in 2020. | Population since 1850: boom, bust, a second gold rush in the 1890s, then the retiree wave. | [Wikipedia census table](https://en.wikipedia.org/wiki/Tuolumne_County,_California) |
+| **One of the oldest counties in California.** Median age 48.9 in 2020 (43 in 2000); 27% are 65 or older. | Age pyramid vs. California, or median age over time. | same |
+| **A river of lava runs backwards.** Table Mountain is an 18-mile lava flow, about 10 million years old, that poured 80+ miles down an ancient Stanislaus River from near Sonora Pass. The old river bottom is now a ridge top. | Elevation cross-section: the valley then, the mesa now (inverted relief). | [Table Mountain](https://en.wikipedia.org/wiki/Table_Mountain_(Tuolumne_County,_California)) |
+| **San Francisco drinks Tuolumne.** Hetch Hetchy serves 2.7 million people and is gravity fed, with no pumping; it's one of the few big US systems that doesn't need filtering. Muir lost the fight; the Raker Act passed the Senate 43–25 in 1913. | A drop's journey from Hetch Hetchy to the Bay, as an elevation profile that only goes downhill. | [SFPUC](https://www.sfpuc.gov/about-us/our-systems), [UC Davis](https://cwseducation.ucdavis.edu/class/76/water-gravity-fed-167-miles), [O'Shaughnessy Dam](https://en.wikipedia.org/wiki/O%27Shaughnessy_Dam_(California)) |
+| **The highest highway pass in California.** Tioga Pass, 9,945 ft, closes roughly end of October to end of May, but has opened as early as April and as late as late July. | Opening and closing dates by year as a strip or circular chart, against snowpack. | [Tioga Pass](https://en.wikipedia.org/wiki/Tioga_Pass), NPS road history |
+| **Hollywood's railroad.** Railtown 1897 is "The Movie Railroad": 200+ films, shows and ads since 1929, from *High Noon* to *Back to the Future Part III* and *Petticoat Junction*. The county counts 300+ productions since 1919. | Productions per decade, by genre (the western's rise and fall, told by one railroad). | [Railtown 1897](https://en.wikipedia.org/wiki/Railtown_1897_State_Historic_Park), [Visit Tuolumne](https://www.visittuolumne.com/tuolumne-county-facts) |
+| **990 pounds of gold in one week.** Sonora's Bonanza Mine, 1879: "valued over $300,000" at the time. | Pictogram: 990 lb as gold bars next to things people know (a grand piano, a bison). | [Bonanza Mine marker](https://www.hmdb.org/m.asp?m=7565) |
+| **$87 million in gold from Columbia's hills,** 1850 to the early 1900s (about $2.6 billion today). It lost its 1854 bid to be state capital. | Gold out of the ground over time, in then- and today's dollars. | [Columbia](https://en.wikipedia.org/wiki/Columbia,_California) |
+| **Chinese Camp: an estimated 5,000 Chinese residents at one point; 90 people in 2020.** Site of the 1856 "first tong war". Its 1854 post office burned in a September 2025 fire. | A town's rise and fade as a slope chart. | [Chinese Camp](https://en.wikipedia.org/wiki/Chinese_Camp,_CA) |
+| **The Rim Fire:** 257,314 acres in 2013, from a hunter's illegal campfire. The largest fire in Sierra Nevada history at the time and still the largest in Yosemite's (78,895 acres in the park). Third in California then, about 12th now. | Animated perimeter growth, or "how fast fires got bigger": its rank sliding as newer fires pass it. | [Rim Fire](https://en.wikipedia.org/wiki/Rim_Fire), [KVPR](https://www.kvpr.org/local-news/2023-08-23/ten-years-later-the-rim-fire-remains-yosemites-largest-wildfire) (says 2nd then; sources differ) |
+| **Mark Twain gathered the Jumping Frog story here,** on Jackass Hill, Tuolumne County, in 1864–65. The story says Calaveras. | A map of where the story was set vs. where it was heard (a fun "wrong county" chart). | [OHP: Mark Twain Cabin](https://ohp.parks.ca.gov/ListedResources/Detail/138) |
+| **A town once named Garrotte,** "due to the many hangings there": now Groveland, 25 miles from Yosemite. Sonora is named for Sonora, Mexico, by the Mexican miners who settled it in 1848. | Place-name origins as a map: Mexican, Me-Wuk, miners' slang, and the renamings. | [Visit Tuolumne](https://www.visittuolumne.com/tuolumne-county-facts) |
+| **From 300 ft to over 13,000 ft in one county.** Pastures in the west, the Sierra crest at Mount Lyell in the east. | Done as a sketch: `sketches/tuolumne-ridgelines/`. | AWS Terrain Tiles |
+| **1912: the Republican got 8 votes** (0.3%) in the county. (Probably because Taft wasn't on California's ballot; check before using.) The county last went Democratic in 1992. | Presidential vote share since 1850 as a long ribbon. | [Wikipedia](https://en.wikipedia.org/wiki/Tuolumne_County,_California) |
+
+Checked and dropped: the South Grove of Calaveras Big Trees. The park pages don't place it in Tuolumne County.
+
 ## Making it come alive
 
 The challenge runs on images, so every day needs a strong still PNG first: house style, readable on a phone.
