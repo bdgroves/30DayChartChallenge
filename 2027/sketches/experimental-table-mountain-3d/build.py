@@ -33,3 +33,20 @@ soft = lambda m: np.round(gaussian_filter(m.astype(float), .8) * 120)
 t = t.replace("__NOW__", png(now, soft(R) + 121 * K)).replace("__PAST__", png(past, soft(chan)))
 t = t.replace("__BOX__", f"[{X0},{X1},{Y0},{Y1}]").replace("__PATH__", str([list(p) for p in TR]))
 (H / "index.html").write_text(t, encoding="utf-8"); print(round(len(t) / 1e6, 2), "MB")
+
+# --site DIR: the same page for brooksgroves.com/table-mountain/ (its own copy of three.js, link-preview tags, a way home)
+import re, sys
+if "--site" in sys.argv:
+    D = Path(sys.argv[sys.argv.index("--site") + 1]); D.mkdir(parents=True, exist_ok=True); U = "https://brooksgroves.com/table-mountain/"
+    desc = "Table Mountain in 3D: spin it, and move a slider from an ancient river valley to lava to the ridge above Jamestown, California."
+    s = t.replace("<title>The river that turned to stone</title>", "<title>Table Mountain in 3D — Brooks Groves</title>")
+    s = re.sub(r'<meta name="claude:search"[^>]*>', f"""<meta name="description" content="{desc}">
+<meta name="theme-color" content="#14171c">
+<link rel="canonical" href="{U}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Brooks Groves">
+<meta property="og:title" content="Table Mountain in 3D"><meta property="og:description" content="{desc}"><meta property="og:url" content="{U}">
+<meta property="og:image" content="{U}og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{U}og.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌲</text></svg>">""", s)
+    s = re.sub(r'https://cdnjs[^"]*three.min.js', "vendor/three.min.js", s); s = re.sub(r'https://cdn.jsdelivr[^"]*OrbitControls.js', "vendor/OrbitControls.js", s)
+    s = re.sub(r"<!--FOOT-->.*?<!--/FOOT-->", '<a href="/blog/river-to-stone-post.html">Read the story</a> · <a href="/tuolumne/">Tuolumne County</a><br>© 2026 Brooks Groves · <a href="/about.html#using-my-maps">Using my maps</a>', s)
+    (D / "index.html").write_text(s, encoding="utf-8"); print("site copy", D)
