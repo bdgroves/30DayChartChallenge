@@ -1,0 +1,48 @@
+name: Fetch 2027 chart data
+
+# The cloud workspace that builds these charts can only reach GitHub, so each fetch.py
+# (2027/day-NN-*/ and 2027/sketches/*/) runs here and the data it writes is committed.
+on:
+  workflow_dispatch:
+    inputs:
+      only: {description: "Folder names, comma separated (blank = every folder with a fetch.py)", default: ""}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dcc-2027
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q requests pandas numpy pillow pyshp beautifulsoup4
+      - name: Run fetch scripts
+        env: { ONLY: "${{ inputs.only }}" }
+        run: |
+          status=0
+          for f in 2027/day-*/fetch.py 2027/sketches/*/fetch.py; do
+            [ -f "$f" ] || continue
+            name=$(basename "$(dirname "$f")")
+            if [ -n "$ONLY" ] && ! echo ",$ONLY," | tr -d ' ' | grep -q ",$name,"; then continue; fi
+            echo "::group::$name"
+            python "$f" 2>&1 | tail -40
+            [ "${PIPESTATUS[0]}" = 0 ] || { echo "::warning::$name fetch failed"; status=1; }
+            echo "::endgroup::"
+          done
+          echo "status=$status" >> "$GITHUB_ENV"
+      - name: Commit data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for d in 2027/day-*/data 2027/sketches/*/data; do [ -d "$d" ] && git add "$d"; done; true
+          git diff --staged --quiet && { echo "no new data"; exit "$status"; }
+          git commit -q -m "2027: fetched chart data [skip ci]"
+          git pull -q --rebase && git push -q
+          exit "$status"
