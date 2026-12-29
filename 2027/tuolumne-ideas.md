@@ -28,7 +28,7 @@ where sources disagree, it says so. Recheck against the primary source when a ch
 
 **Back on the list: giant sequoias.** Tuolumne County has at least two groves: the South Grove of Calaveras Big Trees State Park (about
 1,000 big trees, including the 250 ft Agassiz Tree) and Yosemite's Tuolumne Grove. GBIF sequoia sightings with good coordinates cluster at
-both, inside the Census county line. An earlier version of this list dropped the South Grove by mistake.
+both, inside the Census county line, and the USGS place-name list puts both in Tuolumne County. An earlier version of this list dropped the South Grove by mistake.
 
 ## Making it come alive
 

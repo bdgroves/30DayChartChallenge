@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The river that turned to stone</title>
+<meta name="claude:search" content="Interactive 3D map of Table Mountain in Tuolumne County, California. Spin and zoom the terrain, or drag a slider to watch a river valley fill with lava and the hills wear away until the old riverbed is a ridge. Dark relief map with a glowing gold ridge. Also: inverted topography explainer, geology animation.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&family=Playfair+Display:wght@900&display=swap">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#14171c;color:#fdfaf4;font:16px/1.55 "Libre Baskerville",Georgia,serif;overflow-x:clip}
+#stage{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+header{position:absolute;inset:0 0 auto;padding:22px 24px 60px;pointer-events:none;background:linear-gradient(#14171cf2,#14171c00)}
+h1{font:900 clamp(30px,5.2vw,50px)/1.05 "Playfair Display",Georgia,serif;margin:0 0 8px}
+header p{margin:0;max-width:60ch;color:#d6d0c4}
+.tag{position:absolute;left:0;top:0;font-size:13px;white-space:nowrap;pointer-events:none;text-shadow:0 1px 5px #000,0 0 2px #000;padding-left:10px;border-left:2px solid #fdfaf4;will-change:transform}
+.tag.gold{border-color:#ffd277;color:#ffd277;font-style:italic;font-size:15px;background:#14171cb8;padding:0 9px;border-radius:0 5px 5px 0}
+#panel{position:absolute;inset:auto 0 0;padding:44px 24px 18px;background:linear-gradient(#14171c00,#14171cf2 38%)}
+#say{min-height:3.1em;margin:0 0 6px;max-width:66ch}
+#say b{color:#ffd277}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:#e9b04c;cursor:pointer;display:block}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:14px;min-height:44px;padding:0 15px;border-radius:22px;border:1px solid #7a7268;background:#14171cb0;color:#fdfaf4;cursor:pointer}
+button:hover{border-color:#ffd277}button[aria-pressed=true],#play{background:#e9b04c;border-color:#e9b04c;color:#1c1a16}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#msg{position:absolute;inset:45% 0 auto;text-align:center;color:#d6d0c4}
+footer{background:#ede8dc;color:#1c1a16;padding:34px 24px 40px}
+footer div{max-width:1000px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px}
+h2{font:900 23px/1.15 "Playfair Display",Georgia,serif;margin:0 0 8px}footer p{margin:0 0 8px}a{color:#8a2a1f}
+@media(max-width:600px){header{padding:16px 16px 50px}header p{font-size:14px}#panel{padding:40px 16px 12px}#say{font-size:14.5px;min-height:4.7em}button{padding:0 12px;font-size:13px}footer{padding:28px 16px}}
+</style></head><body>
+<div id="stage">
+<canvas id="c" aria-label="3D terrain of Table Mountain, near Jamestown, California"></canvas>
+<p id="msg">Raising the hills…</p>
+<header><h1>The river that turned to stone</h1><p>Table Mountain, Tuolumne County. Drag to spin, pinch or scroll to zoom, and move the slider through 10 million years.</p></header>
+<div id="tags" aria-hidden="true"></div>
+<div id="panel"><p id="say" aria-live="polite"></p>
+<input id="time" type="range" min="0" max="1000" value="1000" aria-label="Time, from the ancient river to today">
+<div class="row"><button id="play">Play the story</button><button data-t="0">River</button><button data-t="330">Lava</button><button data-t="1000">Today</button><button id="fly">Fly the old river</button></div></div>
+</div>
+<footer><div>
+<section><h2>A mountain in the shape of a river</h2><p>About 10 million years ago, lava that likely came from near Sonora Pass poured down an ancestor of the Stanislaus River and hardened in its channel.</p><p>The lava was tougher than the land on either side. Rain and rivers carried the softer hills away and left the channel standing. Geologists call it inverted topography.</p></section>
+<section><h2>What's real, what's imagined</h2><p>Today's land is real elevation data, with heights stretched 2.5 times. The gold ridge was picked out of that terrain, not from a geologic map.</p><p>The river valley and the lava flow are an illustration. Nobody knows exactly what those hills looked like.</p></section>
+<section><h2>Sources</h2><p>Elevation: AWS Terrain Tiles (USGS 3DEP). Geology: <a href="https://en.wikipedia.org/wiki/Table_Mountain_(Tuolumne_County,_California)">Table Mountain, Wikipedia</a>.</p><p>Brooks Groves, a sketch for #30DayChartChallenge 2027.</p></section>
+</div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),BOX=__BOX__,PATH=__PATH__,NOW="__NOW__",PAST="__PAST__";
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,EX=2.5,KM=1/1000;
+const W=(BOX[1]-BOX[0])*111.32*Math.cos(37.95*Math.PI/180),D=(BOX[3]-BOX[2])*111;   // km
+const load=s=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>{const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0);ok(x.getImageData(0,0,i.width,i.height))};i.onerror=no;i.src=s});
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=v=>v*v*(3-2*v);
+const start=async()=>{
+const [A,B]=await Promise.all([load(NOW),load(PAST)]),w=A.width,h=A.height,n=w*h;
+const now=new Float32Array(n),past=new Float32Array(n),m=new Float32Array(n*3),pos=new Float32Array(n*3);
+for(let i=0;i<n;i++){const a=i*4,k=A.data[a+2];now[i]=(A.data[a]*256+A.data[a+1])/10*KM*EX;past[i]=(B.data[a]*256+B.data[a+1])/10*KM*EX;
+ m[i*3]=k>120?0:k/120;m[i*3+1]=B.data[a+2]/120;m[i*3+2]=k>120?1:0;pos[i*3]=((i%w)/(w-1)-.5)*W;pos[i*3+2]=(Math.floor(i/w)/(h-1)-.5)*D}
+const nrm=H=>{const o=new Float32Array(n*3),sx=W/(w-1),sz=D/(h-1);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x,l=H[x?i-1:i],r=H[x<w-1?i+1:i],u=H[y?i-w:i],d=H[y<h-1?i+w:i];const a=(l-r)/(2*sx),c=(u-d)/(2*sz),q=1/Math.hypot(a,1,c);o[i*3]=a*q;o[i*3+1]=q;o[i*3+2]=c*q}return o};
+const ix=new Uint32Array((w-1)*(h-1)*6);let p=0;for(let y=0;y<h-1;y++)for(let x=0;x<w-1;x++){const i=y*w+x;ix[p++]=i;ix[p++]=i+w;ix[p++]=i+1;ix[p++]=i+1;ix[p++]=i+w;ix[p++]=i+w+1}
+const g=new THREE.BufferGeometry,at=(k,a,s)=>g.setAttribute(k,new THREE.BufferAttribute(a,s));
+at('position',pos,3);at('now',now,1);at('past',past,1);at('n1',nrm(now),3);at('n0',nrm(past),3);at('m',m,3);g.setIndex(new THREE.BufferAttribute(ix,1));
+const U={wear:{value:1},fill:{value:1},heat:{value:0},time:{value:0}};
+const mat=new THREE.ShaderMaterial({uniforms:U,vertexShader:`attribute float now,past;attribute vec3 n0,n1,m;uniform float wear,fill;varying vec3 vN,vM;varying float vY,vF;
+void main(){float x=position.x/${W.toFixed(3)}+.5;vF=smoothstep(0.,.12,fill*1.15-(1.-x));float ch=smoothstep(.35,.8,m.y);
+float y=mix(past-ch*(1.-vF)*.13,now,wear);vN=normalize(mix(n0,n1,wear));vM=m;vY=y;vec4 q=modelViewMatrix*vec4(position.x,y,position.z,1.);gl_Position=projectionMatrix*q;}`,
+fragmentShader:`uniform float wear,heat,time;varying vec3 vN,vM;varying float vY,vF;
+void main(){vec3 N=normalize(vN),L=normalize(vec3(-.62,.62,-.5));float d=max(dot(N,L),0.),s=.24+1.0*d;
+vec3 old=mix(vec3(.25,.31,.22),vec3(.42,.44,.31),clamp((vY-1.)/1.1,0.,1.)),dry=mix(vec3(.20,.245,.29),vec3(.46,.50,.53),clamp((vY-.3)/1.5,0.,1.));
+vec3 c=mix(old,dry,wear)*s;float ch=smoothstep(.4,.75,m_(vM));
+vec3 rock=mix(vec3(.62,.36,.10),vec3(1.,.76,.36),clamp(N.y*1.2-.35,0.,1.))*(.35+.95*d);vec3 hot=mix(vec3(.85,.16,.02),vec3(1.,.72,.2),.5+.5*sin(vY*40.+time*2.));
+vec3 lava=mix(rock,hot,heat),river=vec3(.22,.52,.68)*(.7+.4*d);c=mix(c,mix(river,lava,vF),ch);
+c=mix(c,vec3(.17,.36,.48),vM.z*smoothstep(.85,1.,wear));gl_FragColor=vec4(c,1.);}`.replace('m_(vM)','mix(vM.y,vM.x,smoothstep(0.,.75,wear))')});
+const sc=new THREE.Scene;sc.background=new THREE.Color('#14171c');sc.add(new THREE.Mesh(g,mat));
+const rn=new THREE.WebGLRenderer({canvas:$('c'),antialias:true}),cam=new THREE.PerspectiveCamera(38,1,.05,200),oc=new THREE.OrbitControls(cam,$('c'));
+rn.setPixelRatio(Math.min(devicePixelRatio,2));Object.assign(oc,{enableDamping:!still,minDistance:3,maxDistance:46,maxPolarAngle:1.45,enablePan:true});
+const at2=(lon,lat)=>{const x=(lon-BOX[0])/(BOX[1]-BOX[0]),y=(BOX[3]-lat)/(BOX[3]-BOX[2]);return[Math.round(clamp(x)*(w-1)),Math.round(clamp(y)*(h-1))]};
+const high=i=>past[i]*(1-U.wear.value)+now[i]*U.wear.value;
+const spot=(lon,lat,up=0)=>{const[x,y]=at2(lon,lat),i=y*w+x;return new THREE.Vector3(pos[i*3],high(i)+up,pos[i*3+2])};
+const home=()=>{const r=cam.aspect,far=r<.8?1.62:r<1.25?1.25:1;cam.position.set(4.5*far,13*far,17.5*far);oc.target.set(0,.6,r<.8?1.2:.9);oc.update()};
+const TAGS=[['Jamestown',-120.4227,37.9533,.8],['Sonora',-120.3822,37.9841,.8],['New Melones Lake',-120.53,37.985,.9],['Table Mountain',-120.4785,37.9185,0]].map(a=>{const e=document.createElement('div');e.className='tag'+(a[3]?'':' gold');e.textContent=a[0];$('tags').append(e);return[e,...a]});
+let T=1000,play=0,fly=0,last=0,dirty=1;
+const SAY=[[0,'<b>Before the lava.</b> A river winds through its valley, lower than everything around it.'],[60,'<b>About 10 million years ago.</b> Lava pours down the valley and follows every bend of the river.'],[330,'<b>The river is now rock.</b> The channel is full, and the lava is harder than the hills beside it.'],[400,'<b>Millions of years of rain.</b> The softer hills wash away. The lava barely budges.'],[930,'<b>Today.</b> The low place became the high place. That gold ridge is the old river, bend for bend.']];
+let said=-1;
+const set=v=>{T=clamp(v,0,1000);U.fill.value=clamp((T-50)/270);U.wear.value=ease(clamp((T-390)/560));U.heat.value=clamp((T-50)/40)*(1-clamp((T-330)/130));
+ let k=0;SAY.forEach((s,i)=>{if(T>=s[0])k=i});if(k!==said){said=k;$('say').innerHTML=SAY[k][1]}
+ $('time').value=T;document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.t===Math.round(T)));dirty=1};
+const stop=()=>{play=0;$('play').textContent='Play the story'},land=()=>{fly=0;$('fly').textContent='Fly the old river';oc.enabled=true};
+$('time').oninput=e=>{stop();set(+e.target.value)};
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{stop();set(+b.dataset.t)});
+$('play').onclick=()=>{if(play)return stop();if(fly){land();home()}if(T>=1000)set(0);play=1;$('play').textContent='Pause'};
+const curve=new THREE.CatmullRomCurve3(PATH.map(q=>spot(q[0],q[1])));
+$('fly').onclick=()=>{if(fly){land();home();dirty=1;return}stop();set(1000);fly=.0001;oc.enabled=false;$('fly').textContent='Stop flying'};
+oc.addEventListener('change',()=>dirty=1);
+const size=()=>{const r=$('stage').getBoundingClientRect(),was=cam.aspect;rn.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.updateProjectionMatrix();if(!size.done||Math.abs(was-cam.aspect)>.3)home();size.done=1;dirty=1};
+const ro=new ResizeObserver(size);ro.observe($('stage'));size();
+const v=new THREE.Vector3;
+const tags=()=>{const r=$('stage').getBoundingClientRect(),y0=$('panel').offsetTop+30,y1=document.querySelector('header').offsetHeight-45;TAGS.forEach(([e,name,lon,lat,from])=>{v.copy(spot(lon,lat,.12)).project(cam);const x=(v.x+1)/2*r.width,y=(1-v.y)/2*r.height,on=U.wear.value>=from&&v.z<1&&x>4&&x<r.width-e.offsetWidth-4&&y>y1&&y<y0;
+ e.style.visibility=on?'visible':'hidden';if(!from)e.textContent=U.wear.value>.9?'Table Mountain':U.fill.value>.95?'Lava':U.fill.value>0?'Lava flowing':'The river';e.style.transform=`translate(${x}px,${y-22}px)`})};
+const tick=t=>{const dt=Math.min(50,t-last);last=t;
+ if(play){set(T+dt*(T<60?.05:T<400?.085:.105));if(T>=1000)stop()}
+ if(fly){fly+=dt/26000;if(fly>=1){land();home()}else{const a=curve.getPointAt(clamp(fly*.93)),b=curve.getPointAt(clamp(fly*.93+.07));cam.position.lerp(a.clone().add(new THREE.Vector3(0,1.15,0)).sub(b.clone().sub(a).normalize().multiplyScalar(1.7)),fly<.02?.12:.2);oc.target.lerp(b,fly<.02?.12:.15);cam.lookAt(oc.target)}dirty=1}
+ else oc.update();
+ if(U.heat.value>0&&!still){U.time.value=t/1000;dirty=1}
+ if(dirty){dirty=0;rn.render(sc,cam);tags()}requestAnimationFrame(tick)};
+set(1000);$('msg').remove();requestAnimationFrame(tick)};
+start().catch(e=>{$('msg').textContent='This map needs WebGL, which this browser or device has turned off.';console.error(e)});
+}
+</script></body></html>
