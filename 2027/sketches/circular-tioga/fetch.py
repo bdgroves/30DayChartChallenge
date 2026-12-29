@@ -5,7 +5,7 @@ import pandas as pd
 import requests
 
 OUT = Path(__file__).resolve().parent / "data"; OUT.mkdir(exist_ok=True)
-URL = "https://www.nps.gov/yose/planyourvisit/tiogaopen.htm"
+URL = "https://www.nps.gov/yose/planyourvisit/seasonal.htm"
 r = requests.get(URL, headers={"User-Agent": "Mozilla/5.0 30DayChartChallenge (github.com/bdgroves)"}, timeout=90)
 r.raise_for_status()
 tables = pd.read_html(io.StringIO(r.text))
