@@ -13,6 +13,10 @@ For a new Claude chat picking this up. `git pull --rebase` first.
   A scheduled task checks for them each Monday in March 2027.
 - `2024/` and `Death_Valley_Ecosystems.ipynb` are older experiments; leave them.
 
+- Tuolumne County theme (Dec 29, 2026): Brooks wants to explore his home county for 2027. Ideas and sourced facts are in
+  `2027/tuolumne-ideas.md`; practice charts on 2026 prompts are in `2027/sketches/` (see its README). They are sketches, not
+  days: nothing posts from there. Web data for them comes from `dcc-2027-fetch.yml`.
+
 ## 2026 (done Nov 12, 2026, for fun, after the fact)
 - `2026/`: all 30 official 2026 prompts made, status done, never posted (posting is 2027 only).
 - Each day: `make.py` (house style via `2026/toolkit/dcc.py`), data in `data/`. Days needing the web have a `fetch.py`

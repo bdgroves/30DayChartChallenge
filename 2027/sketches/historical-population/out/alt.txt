@@ -1,0 +1,1 @@
+Line chart of Tuolumne County's population. It nearly doubles from 8,351 in 1850 to 16,229 in 1860, falls to 6,082 by 1890, jumps to 11,166 in 1900, and stays below the 1860 count through 1960. It then climbs steeply from 22,169 in 1970 to 55,620 in 2020.

@@ -12,7 +12,7 @@ where sources disagree, it says so. Recheck against the primary source when a ch
 | The surprise | The chart | Source |
 |---|---|---|
 | **The county shrank for a century.** 16,229 people in 1860, 6,082 in 1890, and it didn't pass its Gold Rush peak again until the 1960s. 55,620 in 2020. | Population since 1850: boom, bust, a second gold rush in the 1890s, then the retiree wave. | [Wikipedia census table](https://en.wikipedia.org/wiki/Tuolumne_County,_California) |
-| **One of the oldest counties in California.** Median age 48.9 in 2020 (43 in 2000); 27% are 65 or older. | Age pyramid vs. California, or median age over time. | same |
+| **One of the oldest counties in California.** Median age 48.9 in 2020 (43 in 2000); 27% are 65 or older. [Tenth of 58](https://stacker.com/california/counties-most-seniors-california) by share of seniors in the 2020 five-year estimates. | Age pyramid vs. California, or median age over time. | same |
 | **A river of lava runs backwards.** Table Mountain is an 18-mile lava flow, about 10 million years old, that poured 80+ miles down an ancient Stanislaus River from near Sonora Pass. The old river bottom is now a ridge top. | Elevation cross-section: the valley then, the mesa now (inverted relief). | [Table Mountain](https://en.wikipedia.org/wiki/Table_Mountain_(Tuolumne_County,_California)) |
 | **San Francisco drinks Tuolumne.** Hetch Hetchy serves 2.7 million people and is gravity fed, with no pumping; it's one of the few big US systems that doesn't need filtering. Muir lost the fight; the Raker Act passed the Senate 43–25 in 1913. | A drop's journey from Hetch Hetchy to the Bay, as an elevation profile that only goes downhill. | [SFPUC](https://www.sfpuc.gov/about-us/our-systems), [UC Davis](https://cwseducation.ucdavis.edu/class/76/water-gravity-fed-167-miles), [O'Shaughnessy Dam](https://en.wikipedia.org/wiki/O%27Shaughnessy_Dam_(California)) |
 | **The highest highway pass in California.** Tioga Pass, 9,945 ft, closes roughly end of October to end of May, but has opened as early as April and as late as late July. | Opening and closing dates by year as a strip or circular chart, against snowpack. | [Tioga Pass](https://en.wikipedia.org/wiki/Tioga_Pass), NPS road history |
@@ -26,7 +26,10 @@ where sources disagree, it says so. Recheck against the primary source when a ch
 | **From 300 ft to over 13,000 ft in one county.** Pastures in the west, the Sierra crest at Mount Lyell in the east. | Done as a sketch: `sketches/tuolumne-ridgelines/`. | AWS Terrain Tiles |
 | **1912: the Republican got 8 votes** (0.3%) in the county. (Probably because Taft wasn't on California's ballot; check before using.) The county last went Democratic in 1992. | Presidential vote share since 1850 as a long ribbon. | [Wikipedia](https://en.wikipedia.org/wiki/Tuolumne_County,_California) |
 
-Checked and dropped: the South Grove of Calaveras Big Trees. The park pages don't place it in Tuolumne County.
+**Back on the list: giant sequoias.** The South Grove of Calaveras Big Trees State Park (about 1,000 big trees, including the
+250 ft Agassiz Tree) falls inside Tuolumne County when its approximate location is checked against the Census county outline, and
+[Wikipedia](https://en.wikipedia.org/wiki/Calaveras_Big_Trees_State_Park) says the park spans both counties. An earlier version of this
+list dropped it by mistake. Still to do: confirm with exact grove coordinates before charting it.
 
 ## Making it come alive
 
