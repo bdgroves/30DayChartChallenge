@@ -26,10 +26,9 @@ where sources disagree, it says so. Recheck against the primary source when a ch
 | **From 300 ft to over 13,000 ft in one county.** Pastures in the west, the Sierra crest at Mount Lyell in the east. | Done as a sketch: `sketches/tuolumne-ridgelines/`. | AWS Terrain Tiles |
 | **1912: the Republican got 8 votes** (0.3%) in the county. (Probably because Taft wasn't on California's ballot; check before using.) The county last went Democratic in 1992. | Presidential vote share since 1850 as a long ribbon. | [Wikipedia](https://en.wikipedia.org/wiki/Tuolumne_County,_California) |
 
-**Back on the list: giant sequoias.** The South Grove of Calaveras Big Trees State Park (about 1,000 big trees, including the
-250 ft Agassiz Tree) falls inside Tuolumne County when its approximate location is checked against the Census county outline, and
-[Wikipedia](https://en.wikipedia.org/wiki/Calaveras_Big_Trees_State_Park) says the park spans both counties. An earlier version of this
-list dropped it by mistake. Still to do: confirm with exact grove coordinates before charting it.
+**Back on the list: giant sequoias.** Tuolumne County has at least two groves: the South Grove of Calaveras Big Trees State Park (about
+1,000 big trees, including the 250 ft Agassiz Tree) and Yosemite's Tuolumne Grove. GBIF sequoia sightings with good coordinates cluster at
+both, inside the Census county line. An earlier version of this list dropped the South Grove by mistake.
 
 ## Making it come alive
 

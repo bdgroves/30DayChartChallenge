@@ -19,7 +19,16 @@ for b in BASES:
                 feats += r["features"]; off += len(r["features"])
                 if len(r["features"]) < 200: break
             if feats:
-                (OUT / "land.geojson").write_text(json.dumps({"type": "FeatureCollection", "source": f"{b}/{l['id']}", "features": feats}))
+                from shapely import make_valid
+                from shapely.geometry import mapping, shape
+                from shapely.ops import unary_union
+                co = make_valid(shape(json.loads((OUT.parents[1] / "tuolumne-ridgelines/data/county.geojson").read_text())["geometry"]))
+                by = {}
+                for f in feats:
+                    g = make_valid(shape(f["geometry"])).intersection(co)
+                    if g.area: by.setdefault(f["properties"]["ADMIN_AGENCY_CODE"], []).append(g)
+                (OUT / "land.geojson").write_text(json.dumps({"type": "FeatureCollection", "source": f"{b}/{l['id']}, clipped to the county", "features": [
+                    {"type": "Feature", "properties": {"agency": k}, "geometry": mapping(unary_union(v))} for k, v in by.items()]}))
                 print("saved", l["name"], len(feats), feats[0]["properties"]); raise SystemExit
     except (requests.RequestException, ValueError, KeyError) as e:
         print(b, type(e).__name__, str(e)[:200])
